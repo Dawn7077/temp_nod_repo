@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <form id="form" class="form"onsubmit=" return check()">
+            <h2>Register</h2>
+            <div class="form-control">
+                <label for="username">Name</label>
+                <input type="text" id="name" placeholder="Enter username">
+                <span id="name_error" style="color: red;"></span>
+            </div>
+            <div class="form-control">
+                <label for="email">Email</label>
+                <input type="text" id="email" placeholder="Enter Email">
+                <span id="email_error" style="color: red;"></span>
+            </div>
+            <div class="form-control">
+                <label for="password">Password</label>
+                <input type="text" id="password" placeholder="Enter password">
+                <span id="password_error" style="color: red;"></span>
+            </div>
+            <button type="submit"  >Submit</button>
+        </form>
+    </div>
+
+    <Script>
+        function check(){
+            const name=document.getElementById('name');
+        const email=document.getElementById('email');
+        const password=document.getElementById('password');
+        const form=document.getElementById('form');
+        const n_error=document.getElementById('name_error');
+        const e_error=document.getElementById('email_error');
+        const p_error=document.getElementById('password_error');
+        n_error.innerHTML="";
+        e_error.innerHTML="";
+        p_error.innerHTML="";
+        let val=true;
+        if(name.value===''||name.value===null){
+                val=false;
+                n_error.innerText="Name is required "
+            }
+            if(email.value===''||email.value===null){
+                 val=false;
+                e_error.innerText="Email is required "
+            }
+            else if(!/^\S+@\S+\.\S+$/.test(email.value)){
+                val=false;
+                e_error.innerText="Invalid Email"
+            }
+            
+            if(password.value===''||password.value===null){
+                val=false;
+                p_error.innerText="Password is required "
+            } 
+            return val;
+        }
+    </Script>
+</body>
+</html> 

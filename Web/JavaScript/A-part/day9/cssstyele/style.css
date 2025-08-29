@@ -1,0 +1,11 @@
+@media screen  and (max-width:1080px){
+    body{
+    background-color: rgb(29, 27, 27);
+    color: rgb(209, 212, 212);
+    
+    }
+    #t{
+        color: rgb(242, 255, 0);
+    }
+
+}

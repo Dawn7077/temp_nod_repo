@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+    <style>
+        @media (min-width:700px)and (max-width:1080px){
+            body{background-color:grey;
+            color:white;
+            }
+        }
+</style>
+</head>
+<body>
+     
+    <script>
+    document.write(Date());
+    </script>
+
+    <p>Bla, bla, bla</p>
+
+    <p id="t">Bla, bla, bla</p>
+    <script>
+    document.getElementById("t").innerHTML="FINISHED"
+    </script>
+    <div id="text">
+        hello
+    </div>
+    <script>
+        const t= document.getElementById("text");
+        console.log(t)
+        document.getElementById("text").innerText="hiiie" 
+
+    </script>
+    <h1 id="id1">My Heading 1</h1>
+   <a 
+    onclick="ch()"><img src="Jesus with me.png" alt=""></a>
+    <button type="button" 
+    onclick="ch()" id="btn1">
+    Click Me!</button>
+    <script>
+    function ch(){
+    if(document.body.style.backgroundColor === 'red'){
+        document.body.style.backgroundColor = 'blue'
+        document.getElementById("btn1").innerText="thankYOU GOD"
+        document.body.style.color='white'
+        
+    }
+    else if(document.body.style.backgroundColor == 'blue'){
+        document.body.style.backgroundColor = 'white'
+        document.body.style.color='black'
+    }
+    else{
+        document.body.style.backgroundColor = 'red'
+        document.body.style.color='white'
+        alert('white')
+        }
+    }
+</script>
+</body>
+</html>

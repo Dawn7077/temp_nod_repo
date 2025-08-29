@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <button onclick="c()" id="cal">Calculate</button> 
+    <button onclick="reset()">reset</button> -->
+    
+    <button id="cal">Calculate</button> 
+    <button  id="res">reset</button>
+
+    <div class="div" id="block" style="width: 100px; height: 30px; border: solid black; display: flex; justify-content: center; align-items: center;">dfd</div>
+    <input type="text" id="num1">
+    <select   id="opp">
+        <option value="+">+</option>
+        <option value="-">-</option>
+        <option value="*">*</option>
+        <option value="/">/</option>
+    </select>
+    <input type="text" id="num2">
+    <script>
+        let cl = document.getElementById("cal")
+        cl.addEventListener("click", function(){
+            c();
+        })
+        let res = document.getElementById("res")
+        res.addEventListener("click", function(){
+            reset();
+        })
+
+
+        let a= null;
+        function c(){
+            let d= parseInt(document.getElementById("num1").value);
+            let b= parseInt(document.getElementById("num2").value);
+            let op= document.getElementById("opp").value;
+            switch(op){
+                case "+":
+                     if(a){
+                            document.body.removeChild(a);
+                        }
+                        a = document.createElement("div");
+                        a.innerText=add(d,b);
+                        a.setAttribute("style","background: white; border: solid red; width:100px;display: flex; justify-content: center; align-items: center; height:30px;")
+                        document.body.appendChild(a);
+                        document.getElementById("block").innerText=a.innerText;
+                        console.log(a)
+                        
+                    break;
+                case "-":
+                     if(a && document.body.contains(a)){
+                            document.body.removeChild(a);
+                            a=null;
+                        }
+                        a = document.createElement("div");
+                        a.innerText=sub(d,b);
+                        a.setAttribute("style","background: white; border: solid red; width:100px;display: flex; justify-content: center; align-items: center; height:30px;")
+                        document.body.appendChild(a);
+                        document.getElementById("block").innerText=a.innerText;
+                        console.log(a)
+                        
+                break;
+                case "*":
+                     if(a && document.body.contains(a)){
+                            document.body.removeChild(a);
+                            a=null;
+                        }
+                        a = document.createElement("div");
+                        a.innerText=multiply(d,b);
+                        a.setAttribute("style","background: white; border: solid red; width:100px;display: flex; justify-content: center; align-items: center; height:30px;")
+                        document.body.appendChild(a);
+                        document.getElementById("block").innerText=a.innerText;
+                        console.log(a)
+                        break;
+                case "/":
+                     if(a && document.body.contains(a)){
+                            document.body.removeChild(a);
+                            a=null;
+                        }
+                        a = document.createElement("div");
+                        a.innerText=div(d,b);
+                        a.setAttribute("style","background: white; border: solid red; width:100px;display: flex; justify-content: center; align-items: center; height:30px;")
+                        document.body.appendChild(a);
+                        document.getElementById("block").innerText=a.innerText;
+                        console.log(a)
+                        
+                break;
+           
+           
+           
+           
+           
+           
+                
+           
+        }
+            }
+        let reset =()=>{
+
+            if(a && document.body.contains(a)){
+                            document.body.removeChild(a);
+                            a=null;
+                        }
+            document.getElementById("num1").value="";
+            document.getElementById("num2").value="";
+            document.getElementById("block").style.width="300px"
+            document.getElementById("block").innerText="Next one comeON";
+        }
+        let add =(a,b)=>{
+            return a+b;
+        } 
+        function sub(a,b){
+            return a-b;
+        }
+        function multiply(a,b){
+            return a*b;
+        }
+        function div(a,b){
+            return (a/b).toFixed(2);
+        }
+    </script>
+</body>
+</html>

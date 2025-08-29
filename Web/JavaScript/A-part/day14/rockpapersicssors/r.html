@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Rock Paper Scissors</p>
+    <!-- <button  value = "rock" onclick="select(this.value)" >Rock</button>
+    <button value = "paper" onclick="select(this.value)">Paper</button>
+    <button  value = "scissor" onclick="select(this.value)">Scissors</button> -->
+
+    <button  value = "rock" id="rock">Rock</button>
+    <button value = "paper" id="paper">Paper</button>
+    <button  value = "scissor" id="scissor">Scissors</button>
+
+    <!-- <button  value = "rock">Rock</button>
+    <button value = "paper">Paper</button>
+    <button  value = "scissor">Scissors</button> -->
+
+    <script>
+        // document.getElementById("rock").addEventListener("click",function(){
+        //     select(this.value)
+        // })
+        // document.getElementById("paper").addEventListener("click",function(){
+        //     select(this.value)
+        // })
+        // document.getElementById("scissor").addEventListener("click",function(){
+        //     select(this.value)
+        // })
+
+        const btn = document.querySelectorAll("button")
+        btn.forEach((x)=>{
+            x.addEventListener("click",function(){
+                select(this.value);
+            });
+        })
+
+
+        function select(playerMove){
+            const r = Math.random(); 
+            let compMove ;
+            if( r >= 0 && r <= 1/3){
+                compMove="rock";
+            }else if( r > 1/3 && r <= 2/3){
+                compMove= "paper";
+            }else if( r > 2/3 && r <= 1) {
+                compMove="scissor";
+            }
+
+            if ( playerMove === compMove){
+                let a = document.createElement("p");
+                a.innerText="tie"
+                document.body.appendChild(a);
+            }
+            else if ( playerMove === "rock" && compMove ==="scissor"|| playerMove === "scissor" && compMove ==="paper"||playerMove === "paper" && compMove ==="rock"){
+                let a = document.createElement("p");
+                a.innerText= `win you chose ${playerMove} & computer chose ${compMove}`
+                document.body.appendChild(a);
+            }
+            else{
+                let a = document.createElement("p"); 
+                a.innerText=`lose you chose ${playerMove} & computer chose ${compMove}`   
+                document.body.appendChild(a);
+            }
+            
+        }
+    </script>
+</body>
+</html>

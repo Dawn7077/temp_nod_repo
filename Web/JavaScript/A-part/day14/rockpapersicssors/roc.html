@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: rgb(25, 25, 25);
+            color: white;
+            font-family: Arial;
+        }
+        .move-icon{
+            height: 60px;
+        }
+        .result-icon{
+            height: 30px;
+        }
+        .move-button{
+            background-color: transparent;
+            border-radius: 70px;
+            border: 3px solid white;
+            height: 110px;
+            width: 110px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <p style="font-size: 30px; font-weight: bold;">Rock Paper scissor</p>
+    <button class="playbtn move-button" value="rock" id="rock"><img src="rock-emoji.png" class="move-icon"></button>
+    <button class="playbtn move-button" value="paper" id="paper"><img src="paper-emoji.png" class="move-icon" ></button>
+    <button class="playbtn move-button" value="scissor" id="scissor"><img src="scissors-emoji.png" class="move-icon" ></button>
+    <button onclick="reset()"> Reset</button>
+
+    <div id="resultbox"></div>
+    <p></p>
+    
+    <script>
+        let btn = document.querySelectorAll(".playbtn")
+        btn.forEach((x)=>{
+            x.addEventListener("click",function (){
+            playGame(this.value)
+        })
+        })
+        let a=""
+        let resultbox= document.getElementById("resultbox")
+        // document.querySelector("#rock").addEventListener("click",function(){playGame(this.value)})
+        // document.querySelector("#paper").addEventListener("click",function(){playGame(this.value)})
+        // document.querySelector("#scissor").addEventListener("click",function(){playGame(this.value)})
+        let score =JSON.parse(localStorage.getItem("storedscr"))||{
+            win:0,
+            lose:0,
+            tie:0
+        }
+        function showResult(playerMove,compMove,result){
+            let playerImg=''
+            let compImg=''
+            let resultColor=''
+
+            if(result==="win"){
+                resultColor='green'
+            }else if(result==="lose"){
+                resultColor='red'
+            }else if(result==="tie"){
+                resultColor='white'
+            }
+
+            if(playerMove==="rock"){
+                playerImg='rock-emoji.png'
+            }else if(playerMove==="paper"){
+                playerImg= 'paper-emoji.png'
+            }else if(playerMove==="scissor"){
+                playerImg= 'scissors-emoji.png'
+            }
+             
+            if(compMove==="rock"){
+                compImg= 'rock-emoji.png'
+            }else if(compMove==="paper"){
+                compImg= 'paper-emoji.png'
+            }else if(compMove==="scissor"){
+                compImg= 'scissors-emoji.png'
+            }
+
+
+
+
+            if(a && resultbox.contains(a)){
+                        resultbox.removeChild(a);
+                        a=null; 
+                    }
+                    
+                  a = document.createElement("p");
+                a.innerHTML=`You chose ${playerMove} <img src="${playerImg}" width="40px"> and computer chose ${compMove} <img src="${compImg}" width="40px"> so it is a 
+                <span style="color:${resultColor}; font-weight:bold; font-size:20px;">${result.toUpperCase()} </span>
+                <br> <br>score - wins:${score.win} loses:${score.lose} tie:${score.tie} `
+                resultbox.appendChild(a);
+        }
+
+        function playGame(playerMove){
+           let compMove= getCompMove();
+            let result=""
+           if ( playerMove === compMove){
+                score.tie+=1
+                result="tie"
+                showResult(playerMove,compMove,result)
+            }
+            else if ( playerMove === "rock" && compMove ==="scissor"|| playerMove === "scissor" && compMove ==="paper"||playerMove === "paper" && compMove ==="rock"){
+                score.win+=1
+                result="win"
+                showResult(playerMove,compMove,result)
+            }
+            else{
+                score.lose+=1
+                result="lose"
+                showResult(playerMove,compMove,result)
+            }
+            
+            localStorage.setItem("storedscr", JSON.stringify(score));
+            console.log(JSON.parse(localStorage.getItem("storedscr")))
+        }
+        function getCompMove(){
+            const random= Math.random()
+            let compMove=""
+            if (random>=0 && random <1/3){
+                compMove="rock";
+            }else if (random>=1/3 && random <2/3){
+                compMove="paper";
+            }else if (random>=2/3 && random <1){
+                compMove="scissor";
+            }
+            return compMove;
+        }
+        function reset(){
+            if(a && resultbox.contains(a)){
+                        resultbox.removeChild(a);
+                        a=null;
+                    }
+            score.lose=0
+            score.win=0
+            score.tie=0
+            resultbox.innerHTML="";
+            localStorage.removeItem("storedscr")
+        }
+        
+   </script>
+</body>
+</html>

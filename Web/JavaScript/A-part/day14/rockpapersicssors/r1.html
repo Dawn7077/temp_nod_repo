@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .hey{background-color: rgb(8, 101, 101); color: rgb(149, 131, 131);}
+    
+        .hi{background-color: aqua; color: black;}
+    </style>
+</head>
+<body>
+    <button onclick="console.log(event)"
+    onkeydown="console.log(event.key)
+    if(event.key==='Enter'){
+        let a=1;
+        a++;
+        console.log(7+9+a)
+        
+    }" style="border: none; 
+    background-color: black;
+    color: aqua; width: 70px; height: 20px; border-radius: 10px; 
+    " >keydown</button>
+    <input onkeydown=" 
+    let a= null;
+    if(document.body.contains(a)&&a!==null){
+        document.body.removeChild(a);
+        a=null;
+    }else{
+        a = document.createElement('p')
+        a.innerText=`${event.key}`
+        document.body.appendChild(a)}
+    
+    " type="text">
+
+    <button id="i" class="hi" onclick="
+     let b =  document.querySelector('#i')
+    if(b.innerText==='ok'||b.innerText===''){
+       b.classList.add('hi')
+       b.innerText='hi'
+    }else{
+        b.classList.remove('hi')
+        b.classList.add('hey')
+        b.innerText='ok'
+    }">ok</button>
+    <script>
+    </script>
+</body>
+</html>

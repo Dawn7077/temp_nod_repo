@@ -1,0 +1,84 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <input type="number"  id="size">
+    <button onclick="inputbox()">size</button>
+    <h4 id="ar1"></h4>
+    <div id="inputsContainer1" style="margin-top: 20px;"></div>
+    <h4 id="ar2"></h4>
+    <div id="inputsContainer2" style="margin-top: 20px;"></div>
+    <button onclick="addarr()">submit</button>
+    <h4 id="ar3"></h4>
+    <div id="output" style="margin-top: 20px;"></div>
+
+    <script>
+        function inputbox(){
+
+        let s= parseInt(document.getElementById("size").value)
+        let container1 = document.getElementById("inputsContainer1")
+        container1.innerHTML=""
+            document.getElementById("ar1").innerHTML="Array 1"
+        for(let i=0;i<s;i++){
+            let rowdiv= document.createElement("div")
+            rowdiv.style.marginBottom="10px"
+            for(let j=0;j<s;j++){
+                let inp=document.createElement("input");
+                inp.type="number"
+                inp.style.width="40px"
+                inp.style.marginRight="4px"
+                inp.id=`a1-${i}-${j}`
+                rowdiv.appendChild(inp)
+            }
+            container1.appendChild(rowdiv)
+        }
+        let container2 = document.getElementById("inputsContainer2")
+        container2.innerHTML=""
+            document.getElementById("ar2").innerHTML="Array 2"
+
+        for(let i=0;i<s;i++){
+            let rowdiv= document.createElement("div")
+            rowdiv.style.marginBottom="10px"
+            for(let j=0;j<s;j++){
+                let inp=document.createElement("input");
+                inp.type="number"
+                inp.style.width="40px"
+                inp.style.marginRight="4px"
+                inp.id=`a2-${i}-${j}`
+                rowdiv.appendChild(inp)
+            }
+            container2.appendChild(rowdiv)
+        }
+        }
+        
+        function addarr(){
+        let s = parseInt(document.getElementById("size").value);
+            result=[]
+            for(let i=0;i<s;i++){
+                let r=[]
+                for(let j=0;j<s;j++){
+                    let v1= parseInt(document.getElementById(`a1-${i}-${j}`).value)
+                    let v2= parseInt(document.getElementById(`a2-${i}-${j}`).value)
+                    r.push(v1+v2)
+                }
+                result.push(r)
+            }
+            document.getElementById("ar3").innerHTML="Array sum:"
+
+            let out = document.getElementById("output")
+            out.innerHTML=""
+            for(let i=0;i<s;i++){
+                const p = document.createElement("p")
+                p.textContent = result[i].join("  \t")
+                out.appendChild(p)
+            }
+        }
+    
+    
+    </script>
+ </body>
+ </html>

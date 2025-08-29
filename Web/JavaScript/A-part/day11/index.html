@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body> 
+<!-- 
+    <p>Enter two no.s for addition:</p>
+    <input type="text" id="Num1" placeholder="eg. 10">
+    <input type="text" id="Num2" placeholder="eg. 4.5">
+    <button type="submit" onclick="add()">Add</button>
+    <Script>
+         function add(){
+            let num1 = parseInt(document.getElementById("Num1").value)
+            let num2 = parseFloat(document.getElementById("Num2").value)
+            let sum = num1+ num2
+            
+            console.log(`The sum of : ${num1} + ${num2} = ${sum} `)
+
+        }
+    </Script>
+
+    <p>Enter 3 no.s to find the simple interest:</p>
+    <input type="text" id="Principal" placeholder="Interest Rate">
+    <input type="text" id="Years" placeholder="Number of years">
+    <input type="text" id="Rate" placeholder="Simple Interest">
+    <button type="submit" onclick="SI()">Calculate</button>
+    <script>         
+        function SI(){
+            let p = parseInt(document.getElementById("Principal").value)
+            let r = parseInt(document.getElementById("Rate").value)
+            let n = parseInt(document.getElementById("Years").value)
+
+            let si = (p*n*r)/100;
+            console.log(`The Simple interest is ${si}`)
+        }       
+    </script>
+
+    
+    <p>Enter the Mark:</p>
+    <input type="text" id="Grade">
+    <button type="submit" onclick="check()">Check</button>
+
+    <script> 
+        function check(){
+            let mark = document.getElementById("Grade").value
+            if(mark===""){
+                console.log("Enter a Grade")
+            }
+            else if (mark>= 90 && mark<= 100){
+                console.log("Grade: A")
+            } 
+            else if (mark>=80 && mark <= 89  ){
+                console.log("Grade: B")
+            } 
+            else if (mark>=70 && mark <= 79  ){
+                console.log("Grade: C")
+            } 
+            else if (mark>=60 && mark <= 69  ){
+                console.log("Grade: D")
+            } 
+            else if (mark>=50 && mark <= 59  ){
+                console.log("Grade: E")
+            } 
+            else{
+                console.log("Failed")
+
+            } 
+        }     
+    </script>
+
+    <p>Enter the Choice:</p>
+    <input type="text" id="dayInput" placeholder="eg. '3' - for Tuesday">
+    <button type="submit" onclick="day()">Check</button>
+    <script>
+        function day(){
+            let d= document.getElementById("dayInput").value
+            switch(d){
+                case "1":
+                    console.log("Sunday");
+                    break;
+                case "2":
+                    console.log("Monday");
+                    break;
+                case "3":
+                    console.log("Tuesday");
+                    break;
+                case "4":
+                    console.log("Wednesday");
+                    break;
+                case "5":
+                    console.log("Thursday");
+                    break;
+                case "6":
+                    console.log("Friday");
+                    break;
+                case "7":
+                    console.log("Friday");
+                    break;
+                default:
+                    console.log("Invalid selection");
+                    break;
+
+            }
+        }
+    </script> -->
+<!-- 
+    <p>Enter the NUM for the Multiplication table:</p>
+    <input type="text" id="Mtable" placeholder="eg.5">
+    <button type="submit" onclick="Multi()">Check</button>
+    <script>
+        function Multi(){
+            let m= document.getElementById("Mtable").value;
+            if(m===""){
+                console.log("Enter an value")
+            }
+            else{
+                for(let i=1;i<=10;i++){
+                    console.log(`${i} X ${m} = ${i*m}`)
+            }
+            }
+            
+        }
+    </script> -->
+
+     <!-- <p>Enter the Number Limit:</p>
+    <input type="text" id="ODDtable" placeholder="eg.5">
+    <button type="submit" onclick="Odd()">Check</button>
+    <script>
+        function Odd(){
+            let m= document.getElementById("ODDtable").value;
+            let s=0;
+            if(m===""){
+                console.log("Enter an value")
+            }
+            else{
+                for(let i=1;i<=m;i++){
+                    if(i%2!=0){
+                        s+=i;
+                    }
+                    
+                    console.log(s)
+            }
+            }
+            
+            console.log(`Sum of odd numbers ${s} `)
+        }
+    </script>
+
+    <p>Enter the Number for array1 :</p>
+    <input type="text" id="ar1" placeholder="eg.5 4 6">
+    <p>Enter the Number for array 2 :</p>
+    <input type="text" id="ar2" placeholder="eg.5 4 6"> <br><br>
+    <button type="submit" onclick="swap()">Swap</button>
+    <p id="result1"></p>
+    <p id="result2"></p>
+    <script>
+        function swap(){
+            let a1= document.getElementById("ar1").value.split(" ");
+            let a2= document.getElementById("ar2").value.split(" ");
+            
+            let tmp =a1
+            a1=a2
+            a2=tmp
+
+            document.getElementById("result1").innerText="Array 1 after swap " + a1.join(",")
+            console.log("Array 1 after swap " +a1.join(","))
+            document.getElementById("result2").innerText="Array 2 after swap " + a2.join(",")
+            console.log("Array 2 after swap " +a2.join(","))
+        }
+    </script> -->
+
+    <p>Enter the Number for array  :</p>
+    <input type="text" id="size" placeholder="size">
+    <input type="text" id="ar" placeholder="eg.5 4 6">
+     <br><br>
+    <button type="submit" onclick="chckEVEN()">Check</button>
+    <p id="result1"></p>
+    <script> 
+    function chckEVEN(){
+        let s = parseInt(document.getElementById("size").value)
+        let a= document.getElementById("ar").value.split(" ")
+        let arr=[]
+        for(let i=0;i<a.length;i++){
+            arr.push(parseInt(a[i]))
+        }
+        if(a.length != s){
+            document.getElementById("result1").innerHTML="Enter the right size and elements"
+            
+            console.log(`NOT the Entered size`)
+        }else{
+            
+            let c=0;
+            for( x of a){
+                if(x%2===0){
+                    c++
+                }
+            } document.getElementById("result1").innerText=`${c} even number are here`
+            
+            console.log(`${c} even number are here`)
+
+        
+        }
+    }
+        
+        
+    </script>
+    <!-- <p>Enter the Number for array for sorting :</p>
+    <input type="text" id="size" placeholder="size">
+    <input type="text" id="ar" placeholder="eg.5 4 6">
+     <br><br>
+    <button type="submit" onclick="sort()">Check</button>
+    
+    <p id="result1" style="font-weight: bold;"></p>
+    <script>
+
+        function sort(){
+        let s = parseInt(document.getElementById("size").value)
+        let a= document.getElementById("ar").value.split(", ")
+        let arr=[]
+        for(let i=0;i<a.length;i++){
+            arr.push(parseInt(a[i]))
+        }
+         if(arr.length != s){ 
+            document.getElementById("result1").innerHTML = " Size and elements do not match.";
+            console.log(`NOT the Entered size`)
+        }else{
+            arr.sort(function(a,b){
+                return b-a;
+            })
+             console.log(`${arr} sorted array `)
+        }
+
+        }
+    </script> -->
+
+    
+</body>
+</html>

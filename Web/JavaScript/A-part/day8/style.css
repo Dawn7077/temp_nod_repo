@@ -1,0 +1,139 @@
+:root{
+    --sidebar-width:250px;
+}
+
+html,body{
+    font-family: "Roboto",serif;
+}
+body{
+    padding-top: 60px;
+}
+
+.round-btn:hover{
+    background-color: #ccc;
+}
+.round-btn2:hover{
+    background-color: #ccc;
+}
+.round-btn3:hover{
+    background-color: #ccc;
+}
+
+.round-btn.btn{
+    border: 1px solid #ddd;
+    background-color: #eee;
+    border-radius: 550px;
+    padding: 0px; 
+    width: 40px ;
+    height: 40px;
+    padding-top: 6px;
+
+}
+.round-btn2.btn{
+    border: 1px solid #ddd;
+    background-color: #eee;
+    border-radius: 550px;
+    padding: 0px; 
+    width: 45px ;
+    height: 40px; 
+    font-size: 20px;
+
+}
+.round-btn3.btn{
+    border: 1px solid #ddd;
+    background-color: #eee;
+    border-radius: 550px;
+    padding: 0px 14px;  
+    height: 40px; 
+    font-size: 16px;
+
+}
+.round-btn3 i{
+    font-size: 23px;
+     
+}
+.round-btn4{
+    font-size: 21px;
+}
+
+
+.navlogo{
+    width: 100px;
+}
+.yt-searchbar .form-control{
+    border-radius: 50px;
+    border: 1px solid #b1abab ;
+}
+.yt-searchbar .input-group-text{
+    border-radius: 50px;
+    border: 1px solid #b1abab ;
+    font-size: 24px;
+    background-color: #eee;
+    
+} 
+
+.yt-sidebar{
+    border-right: 1px solid #ddd;
+    width: 79px;
+    height: 100vh;
+    position: fixed;
+    margin-right: 20px;
+}
+.yt-sidebar2{
+    border-right: 1px solid #ddd;
+    width: 265px;
+    height: 100vh;
+    position: fixed;
+    margin-right: 20px;
+    z-index:1;
+    background-color: #eee;
+    transform: translateX(-265px);
+    transition: transform 0.3s ease;
+}
+.sbtc{
+    background-color: #cdcccc; 
+
+}
+.yt-content{
+    padding-left: var(--sidebar-width); 
+}
+.sbtn1{
+    background-color: #ddd;
+    display: flex;
+    
+}
+ .yt-navbar{
+    z-index: 5;
+    background-color: #fffcfc; 
+}
+.icon-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.nav-btn {
+  max-width: 100%;            
+  white-space: nowrap;        
+  overflow: hidden;            
+  text-overflow: ellipsis;     
+}
+.yt-sidebar span{
+    font-size: 10.5px;
+}
+.yt-sidebar button{
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ddd;
+}
+ 
+.sub-yt img{
+    object-fit: contain;
+    width: 65%;
+}
+.sbtn1:hover{
+    background-color: #fffcfc;
+
+}
