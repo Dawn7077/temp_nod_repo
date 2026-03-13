@@ -2,12 +2,13 @@
   "name": "node",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "test": "node index.js"
+  "scripts": { 
   },
   "author": "Dawn Abraham Sabu (JCwD)",
   "license": "ISC",
   "description": "",
+  "devDependencies": { 
+  },
   "dependencies": {
     "lodash": "^4.17.21"
   }

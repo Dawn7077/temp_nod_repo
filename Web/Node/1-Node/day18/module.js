@@ -1,6 +1,6 @@
 //os module
-let os = require('os')
-os.freemem
+// let os = require('os')
+// os.freemem
 // // console.log(os.userInfo())
 // // console.log(os.freemem())
 // console.log(os.uptime())
@@ -14,7 +14,7 @@ os.freemem
 
 //path module
   
-let path  = require('path')
+// let path  = require('path')
 // const filePath = path.join('/content','subfolder','text.txt')
 // console.log(filePath)
 // let base = path.basename(filePath)
@@ -25,8 +25,8 @@ let path  = require('path')
 
 // file module fs- file system module has both sync and async code/nonblockin
 
-const file = require('fs')
-const { log } = require('console')
+// const file = require('fs')
+// const { log } = require('console')
 // sync>>
 
 // console.log('start')
@@ -68,20 +68,26 @@ const { log } = require('console')
 
 
 //http module 
-const http = require('http')
-const server = http.createServer((request,response)=>{
-    if(request.url ==='/'){
-        response.end('Welocme to our Home Page ')
-    } 
-    else if(request.url ==='/about'){
-        response.end('Here is our history ')
-    }else{
+// const http = require('http')
+// const server = http.createServer((request,response)=>{
+//     if(request.url ==='/'){
+//         response.end('Welocme to our Home Page ')
+//     } 
+//     else if(request.url ==='/about'){
+//         response.end('Here is our history ')
+//     }else{
          
-    response.end(`
-        <h1>whooo!</h1>
-        <p>we dont have that page</p>
-        <a href="/">back home </a>
-        `)
-    }
-})
-server.listen(1212) //after going live use crtl c to exit the running in the node 
+//     response.end(`
+//         <h1>whooo!</h1>
+//         <p>we dont have that page</p>
+//         <a href="/">back home </a>
+//         `)
+//     }
+// })
+// server.listen(1212) //after going live use crtl c to exit the running in the node 
+
+// f for stream module
+// const { writeFileSync } = require('fs') 
+// for (let i = 0 ; i<100000 ; i++ ){
+//     writeFileSync('./content/big.txt',`hello world ${i}\n`,{ flag:'a'})
+// }
